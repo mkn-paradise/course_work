@@ -1,4 +1,4 @@
-# task-9-reed-solomon
+# course_work
 
 Коды Рида-Соломона RS(255, 223) над GF(2^8) «с нуля» и HTTP REST сервис. Необходимо
 
