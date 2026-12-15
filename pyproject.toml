@@ -1,0 +1,32 @@
+[project]
+name = "course-work"
+version = "0.1.0"
+description = ""
+authors = [
+    {name = "AKAbethename",email = "crazybobov5@gmail.com"}
+]
+readme = "README.md"
+requires-python = ">=3.14"
+dependencies = [
+    "fastapi (>=0.168.1,<0.169.0)",
+    "uvicorn (>=0.57.0,<0.58.0)",
+    "httpx (>=0.29.0,<0.30.0)"
+]
+
+[tool.pytest.ini_options]
+pythonpath = ["."]
+filterwarnings = ["ignore::DeprecationWarning"]
+
+[tool.poetry]
+package-mode = false
+
+
+
+[build-system]
+requires = ["poetry-core>=2.0.0,<3.0.0"]
+build-backend = "poetry.core.masonry.api"
+
+[dependency-groups]
+dev = [
+    "pytest (>=9.2.0,<10.0.0)"
+]

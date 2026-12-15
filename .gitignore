@@ -1,0 +1,33 @@
+# окружение
+.venv/
+venv/
+.env
+
+# Python
+__pycache__/
+*.py[cod]
+*.egg-info/
+build/
+dist/
+
+# тесты и инструменты
+.pytest_cache/
+.coverage
+htmlcov/
+.mypy_cache/
+.ruff_cache/
+
+# редакторы
+*.swp
+*.swo
+.vscode/
+.idea/
+
+# ОС
+.DS_Store
+Thumbs.db
+
+# временные файлы ручной проверки сервиса
+msg.json
+enc.json
+bad.json
