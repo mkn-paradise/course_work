@@ -125,7 +125,7 @@ class RS:
                 f"число ошибок превышает исправляющую способность t={self.t}"
             )
 
-        # 3. Форни: Omega = S(x) * Lambda(x) mod x^(n-k)
+        # Форни: Omega = S(x) * Lambda(x) mod x^(n-k)
         omega = f.poly_mul(synd[::-1], lam_desc)[-self.nsym:]
         dlam = f.poly_deriv(lam_desc)
         for i in powers:

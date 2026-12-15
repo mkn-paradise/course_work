@@ -7,16 +7,13 @@ from rs_task.rs import RS, InvalidParams, RSError, TooManyErrors
 
 app = FastAPI(title="Reed-Solomon service")
 
-_codecs: dict[tuple[int, int], RS] = {}
 
+CODEC = RS()
 
 def get_codec(n: int, k: int, m: int) -> RS:
-    if m != 8:
-        raise InvalidParams("поддерживается только m = 8")
-    if (n, k) not in _codecs:
-        _codecs[(n, k)] = RS(n, k)
-    return _codecs[(n, k)]
-
+    if (n, k, m) != (255, 223, 8):
+        raise InvalidParams("поддерживается только код n=255, k=223, m=8")
+    return CODEC
 
 class EncodeRequest(BaseModel):
     message: list[int]

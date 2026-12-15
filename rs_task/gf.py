@@ -4,7 +4,7 @@ class GF256:
     def __init__(self, prim_poly: int = 0x11D) -> None:
         self.size = 256
         self.order = 255  # порядок мультипликативной группы
-        # exp в два раза длиннее, чтобы не брать индекс по модулю при умножении
+        
         self.exp = [0] * (2 * self.order)
         self.log = [0] * self.size
         x = 1
@@ -17,13 +17,13 @@ class GF256:
         for i in range(self.order, 2 * self.order):
             self.exp[i] = self.exp[i - self.order]
 
-    # ---------- операции в поле ----------
+    # операции
 
     def add(self, a: int, b: int) -> int:
         return a ^ b
 
     def sub(self, a: int, b: int) -> int:
-        return a ^ b  # в характеристике 2 вычитание совпадает со сложением
+        return a ^ b
 
     def mul(self, a: int, b: int) -> int:
         if a == 0 or b == 0:
@@ -49,7 +49,7 @@ class GF256:
             return 1 if n == 0 else 0
         return self.exp[(self.log[a] * n) % self.order]
 
-    # ---------- многочлены (коэффициенты по убыванию степени) ----------
+    # многочлены (коэффициенты по убыванию степени)
 
     def poly_add(self, a: list[int], b: list[int]) -> list[int]:
         n = max(len(a), len(b))
@@ -75,28 +75,28 @@ class GF256:
         for i in range(len(a) - len(b) + 1):
             if a[i] != 0:
                 q = self.mul(a[i], lead_inv)
-                a[i] = q  # на месте a[i] храним коэффициент частного
+                a[i] = q  
                 for j in range(1, len(b)):
                     a[i + j] ^= self.mul(b[j], q)
         sep = len(a) - len(b) + 1
         return a[:sep], a[sep:]
 
     def poly_eval(self, p: list[int], x: int) -> int:
-        """Значение многочлена в точке x (схема Горнера)."""
+        """Значение многочлена в точке x (схема Горнера)"""
         result = 0
         for c in p:
             result = self.mul(result, x) ^ c
         return result
 
     def poly_deriv(self, p: list[int]) -> list[int]:
-        """Формальная производная: в характеристике 2 остаются нечётные степени."""
+        """Формальная производная: в характеристике 2 остаются нечётные степени"""
         length = len(p)
         if length <= 1:
             return [0]
         return [p[i] if (length - 1 - i) % 2 == 1 else 0 for i in range(length - 1)]
 
     def poly_from_roots(self, roots: list[int]) -> list[int]:
-        """Многочлен (x - r0)(x - r1)... ; минус совпадает с плюсом."""
+        """Многочлен (x - r0)(x - r1)... ; минус совпадает с плюсом"""
         result = [1]
         for r in roots:
             result = self.poly_mul(result, [1, r])

@@ -77,6 +77,8 @@ def test_invalid_code_params():
     assert resp.status_code == 422
     resp = client.post("/encode", json={"message": [0] * 223, "k": 255})
     assert resp.status_code == 422
+    resp = client.post("/encode", json={"message": [0] * 200, "k": 200})
+    assert resp.status_code == 422
 
 
 def test_unknown_route():
